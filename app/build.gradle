@@ -1,0 +1,67 @@
+plugins {
+    id 'application'
+    id 'java'
+    id 'org.springframework.boot' version '3.3.2'
+    id 'io.spring.dependency-management' version '1.1.5'
+}
+
+group = 'authservice'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    lombokVersion = "1.18.32"
+}
+
+dependencies {
+
+    // ---------------- Spring Boot Core ----------------
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    // ---------------- Database ----------------
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+    // ---------------- Security ----------------
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
+
+    // ---------------- Validation ----------------
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // ---------------- JWT ----------------
+    implementation 'io.jsonwebtoken:jjwt-api:0.12.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.5'
+
+    // ---------------- Object Mapping ----------------
+    implementation 'org.modelmapper:modelmapper:3.2.0'
+
+    // ---------------- Utilities ----------------
+    implementation 'com.google.guava:guava:33.2.1-jre'
+
+    // ---------------- Lombok ----------------
+    compileOnly "org.projectlombok:lombok:${lombokVersion}"
+    annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+
+    // ---------------- Testing ----------------
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+application {
+    mainClass = 'authservice.App'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
